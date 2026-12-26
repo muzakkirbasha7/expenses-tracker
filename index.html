@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muzzi's Expenses Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <p class="eyebrow">Expenses Tracker</p>
+      <h1>Track your spending</h1>
+      <p class="sub">Add daily expenses, see categories, and keep an eye on your monthly budget. Your data stays saved in this browser.</p>
+    </header>
+
+    <section class="stats">
+      <div><span>Today</span><strong id="todayTotal">₹0</strong></div>
+      <div><span>This month</span><strong id="monthTotal">₹0</strong></div>
+      <div><span>Budget left</span><strong id="budgetLeft">₹0</strong></div>
+      <div><span>Total</span><strong id="allTotal">₹0</strong></div>
+    </section>
+
+    <section class="card">
+      <div class="progress-head"><span>Monthly budget</span><strong id="progressText">0%</strong></div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <label>Monthly budget (₹)
+        <input id="budgetInput" type="number" min="0" step="100" value="10000" />
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Add an expense</h2>
+      <label>Amount (₹)
+        <input id="amountInput" type="number" min="1" placeholder="e.g. 250" />
+      </label>
+      <label>Category
+        <select id="categoryInput">
+          <option>Food</option>
+          <option>Travel</option>
+          <option>Shopping</option>
+          <option>Recharge/Bill</option>
+          <option>Study</option>
+          <option>Health</option>
+          <option>Entertainment</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Note (optional)
+        <input id="noteInput" type="text" placeholder="e.g. tea, bus ticket, notebook" />
+      </label>
+      <button id="addButton" type="button" class="full">Add</button>
+      <div class="quick">
+        <button type="button" data-amount="50">+₹50</button>
+        <button type="button" data-amount="100">+₹100</button>
+        <button type="button" data-amount="200">+₹200</button>
+        <button type="button" data-amount="500">+₹500</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Spending by category (this month)</h2>
+      <div id="categoryList" class="categories"></div>
+      <p id="categoryEmpty" class="empty">No expenses this month yet.</p>
+    </section>
+
+    <section class="card">
+      <h2>Recent expenses</h2>
+      <ul id="expenseList" class="expenses"></ul>
+      <p id="emptyText" class="empty">No expenses added yet. Add your first expense!</p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
